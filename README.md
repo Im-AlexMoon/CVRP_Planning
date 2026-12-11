@@ -34,7 +34,7 @@ Requisitos: Python 3.10 o superior y Java 17 o superior (para ENHSP).
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest -q                          # 11 pruebas; debe tardar unos segundos
+pytest -q                          
 ```
 
 `up-enhsp` trae el `.jar` de ENHSP y `up-fast-downward` trae Fast Downward
@@ -62,17 +62,6 @@ python -m cvrp_planning.experimento correr \
     --timeout 60 \
     --salida resultados/mi_experimento.csv
 ```
-
-Opciones útiles:
-
-| Opción | Qué hace |
-|---|---|
-| `--flota limitada ilimitada` | Corre ambas variantes de flota |
-| `--simetria` | Activa el rompimiento de simetría entre vehículos (flota limitada) |
-| `--guardar-pddl carpeta/` | Conserva los archivos de problema PDDL generados |
-| `--tiempo-pyvrp 5` | Segundos que corre PyVRP |
-| `--memoria-gb 4` | Memoria máxima para cada planner |
-
 Métodos disponibles: `exacto`, `pyvrp`, `enhsp-opt`, `enhsp-sat`, `enhsp-blind`,
 `fd-opt`, `fd-sat`, `fd-blind`. Las configuraciones están en `planners.py`:
 
@@ -136,6 +125,6 @@ K=2, timeout 60 s, una instancia por tamaño):
 Lectura preliminar: los planners óptimos dejan de resolver alrededor de 12
 clientes. LM-cut expande unas 13 veces menos nodos que h_max numérico, pero
 cada nodo cuesta mucho más (la codificación clásica genera unas 40 veces más
-acciones). Con K=2 el rompimiento de simetría casi no cambia nada; hay que
-probarlo con K más grande. Es una sola semilla por tamaño: falta repetir con
+acciones). Con K=2 el rompimiento de simetría casi no cambia nada, hay que
+probarlo con K más grande. Es una sola semilla por tamaño, falta repetir con
 más instancias antes de sacar conclusiones.
